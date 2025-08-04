@@ -1,0 +1,104 @@
+## 2. API Documentation
+
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+### Base URL in my case (it can be differ from yours)
+
+```
+http://127.0.0.1:8000/api
+```
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------
+
+### Endpoints  ###
+
+-------------------------------------
+
+#### GET /sales-data
+
+Returns all sales records.
+
+```json
+[
+  {
+    "id": 1,
+    "product_name": "Product A",
+    "q1_sales": 1000.00,
+    "q2_sales": 2000.00,
+    "q3_sales": 1500.00,
+    "q4_sales": 1800.00,
+    "target": 8000.00
+  }
+]
+```
+
+Error  message : "No sales found" in case there is no sales
+
+-----------------------------------
+
+#### POST /sales-data
+
+Create new Product.
+
+```json
+{
+  "product_name": "Product B",
+  "q1_sales": 1200,
+  "q2_sales": 1100,
+  "q3_sales": 1300,
+  "q4_sales": 1400,
+  "target": 5000
+}
+```
+Error  message : Validation Error 
+
+------------------------------------------
+
+#### PUT /sales-data/{id}
+
+Update record by ID.
+
+```json
+{
+  "product_name": "Product B",
+  "q1_sales": 1200,
+  "q2_sales": 1100
+}
+```
+
+** you can change what ever you want not the whole record
+
+Error  message : Validation Error
+
+-------------------------------------------
+
+#### DELETE /sales-data/{id}
+
+Delete record.
+
+Error  message : "Invalid sale ID" in case there is no sales
+
+------------------------------------------------------------------
+
+#### GET /sales-data/{id}      (Bonus)
+
+Returns spesific  product.
+
+```json
+[
+
+	"id": 1,
+	"product_name": "Product A",
+	"q1_sales": 1000.00,
+	"q2_sales": 2000.00,
+	"q3_sales": 1500.00,
+	"q4_sales": 1800.00,
+	"target": 8000.00
+  
+]
+```
+
+Error  message : "Invalid sale ID" in case there is no sales

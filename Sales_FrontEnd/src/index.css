@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  @media (max-width: 640px) {
+    input {
+      font-size: 0.875rem; /* text-sm */
+      padding: 0.5rem;
+    }
+
+    button {
+      font-size: 0.875rem;
+      padding: 0.4rem 0.6rem;
+    }
+
+    th, td {
+      padding: 0.5rem;
+    }
+  }
+}
